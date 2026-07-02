@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://standards.buildingsmart.org/IDS ids.xsd">
+  <info>
+    <title>Test IDS - revit-mcp</title>
+    <copyright>GEOX3D</copyright>
+    <version>1.0</version>
+    <description>Fichier IDS de test pour le MCP revit-mcp</description>
+    <date>2026-04-12</date>
+  </info>
+  <specifications>
+    <specification name="Murs avec identifiant" ifcVersion="IFC4" minOccurs="1" maxOccurs="unbounded">
+      <applicability>
+        <entity>
+          <name><simpleValue>IfcWall</simpleValue></name>
+        </entity>
+      </applicability>
+      <requirements>
+        <attribute cardinality="required">
+          <name><simpleValue>Name</simpleValue></name>
+        </attribute>
+      </requirements>
+    </specification>
+    <specification name="Pièces avec département" ifcVersion="IFC4" minOccurs="0" maxOccurs="unbounded">
+      <applicability>
+        <entity>
+          <name><simpleValue>IfcSpace</simpleValue></name>
+        </entity>
+      </applicability>
+      <requirements>
+        <property dataType="IFCLABEL" cardinality="required">
+          <propertySet><simpleValue>Pset_SpaceCommon</simpleValue></propertySet>
+          <baseName><simpleValue>Reference</simpleValue></baseName>
+        </property>
+      </requirements>
+    </specification>
+  </specifications>
+</ids>

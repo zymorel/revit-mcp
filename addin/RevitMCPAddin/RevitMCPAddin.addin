@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>RevitMCPAddin</Name>
+    <Assembly>C:\Users\morel\Dev\bim\revit-mcp\addin\RevitMCPAddin\bin\Release\net10.0-windows\RevitMCPAddin.dll</Assembly>
+    <FullClassName>RevitMCPAddin.App</FullClassName>
+    <ClientId>2A3B4C5D-6E7F-8901-BCDE-F01234567890</ClientId>
+    <VendorId>Morel Zeulieu</VendorId>
+    <VendorDescription>Morel Zeulieu</VendorDescription>
+  </AddIn>
+</RevitAddIns>

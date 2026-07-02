@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ============================================================
+       Build multi-version Revit (2024 → 2027)
+       Choisir la version via la Configuration :
+         dotnet build RevitMCPAddin.csproj -c R24   (Revit 2024, .NET Framework 4.8)
+         dotnet build RevitMCPAddin.csproj -c R25   (Revit 2025, .NET 8)
+         dotnet build RevitMCPAddin.csproj -c R26   (Revit 2026, .NET 8)
+         dotnet build RevitMCPAddin.csproj -c R27   (Revit 2027, .NET 10)
+       ============================================================ -->
+
+  <PropertyGroup>
+    <AssemblyName>RevitMCPAddin</AssemblyName>
+    <RootNamespace>RevitMCPAddin</RootNamespace>
+    <OutputType>Library</OutputType>
+    <!-- Attribution auteur -->
+    <Authors>Morel Zeulieu</Authors>
+    <Company>Morel Zeulieu</Company>
+    <Product>RevitMCPAddin</Product>
+    <Copyright>Morel Zeulieu</Copyright>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Platforms>AnyCPU</Platforms>
+    <LangVersion>latest</LangVersion>
+    <Configurations>R24;R25;R26;R27</Configurations>
+    <Configuration Condition="'$(Configuration)' == ''">R26</Configuration>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- Mapping Configuration -> version Revit / runtime / version API NuGet -->
+  <PropertyGroup Condition="'$(Configuration)' == 'R24'">
+    <RevitVersion>2024</RevitVersion>
+    <TargetFramework>net48</TargetFramework>
+    <RevitApiVersion>2024.0.0</RevitApiVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'R25'">
+    <RevitVersion>2025</RevitVersion>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RevitApiVersion>2025.0.2</RevitApiVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'R26'">
+    <RevitVersion>2026</RevitVersion>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RevitApiVersion>2026.0.4</RevitApiVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'R27'">
+    <RevitVersion>2027</RevitVersion>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RevitApiVersion>2027.0.0</RevitApiVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <DefineConstants>$(DefineConstants);REVIT$(RevitVersion)</DefineConstants>
+  </PropertyGroup>
+
+  <!-- API Revit (reference assemblies NuGet, Copy Local = false géré par le package) -->
+  <ItemGroup>
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitApiVersion)" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitApiVersion)" />
+  </ItemGroup>
+
+  <!-- Reference assemblies .NET Framework 4.8 (build net48 sans Visual Studio) -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- Assemblies framework non référencées par défaut sur net48 -->
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <!-- Roslyn aligné sur 4.8 pour éviter le conflit de version avec d'autres add-ins (ex. LuDattilo) sur Revit 2025+/.NET — voir conflit "Method not found CreateFromAssemblyInternal" -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.8.0" />
+    <!-- Export/Import Excel (.xlsx) — groupe S -->
+    <PackageReference Include="ClosedXML" Version="0.102.3" />
+  </ItemGroup>
+
+</Project>

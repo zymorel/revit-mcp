@@ -1,0 +1,41 @@
+# Build outputs C#
+addin/**/bin/
+addin/**/obj/
+addin/**/*.user
+addin/**/*.suo
+addin/**/.vs/
+addin/**/*.cache
+
+# Python
+server/__pycache__/
+server/**/__pycache__/
+server/*.pyc
+server/.venv/
+server/venv/
+server/.env
+*.pyc
+
+# DLLs Revit (jamais dans le repo)
+addin/**/RevitAPI*.dll
+addin/**/RevitAPIUI*.dll
+addin/**/AdWindows.dll
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.code-workspace
+
+# Temp
+*.tmp
+*.bak
+
+# Claude (local)
+.claude/settings.local.json
